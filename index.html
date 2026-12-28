@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a2b">
+<title>O2 Sensor Saathi — Voice Training Assistant</title>
+<style>
+:root{--bg:#0b1220;--panel:#121e31;--panel2:#182840;--line:#2a3b56;--text:#edf4ff;--muted:#9db0ca;--blue:#4f8cff;--cyan:#45d5df;--green:#36c98f;--amber:#ffbf5a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#1c365c 0,#0b1220 48%);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px max(18px,calc((100vw - 1080px)/2));border-bottom:1px solid #ffffff18;background:#0b1220cc;position:sticky;top:0;z-index:3;backdrop-filter:blur(14px)}
+.brand{display:flex;gap:11px;align-items:center}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#4f8cff,#45d5df);display:grid;place-items:center;font-size:23px;color:#071323}.brand b{font-size:17px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:11px}.status{font-size:12px;color:#a9f2d3}.status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px}
+main{max-width:1080px;margin:auto;padding:24px 18px 50px}.hero{text-align:center;padding:16px 0 22px}.eyebrow{color:var(--cyan);font-weight:700;letter-spacing:1.5px;font-size:11px}.hero h1{font-size:clamp(26px,5vw,42px);margin:7px 0}.hero p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}.panel{background:linear-gradient(160deg,#17263d,#101a2b);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 18px 45px #0003}.chat{min-height:390px;display:flex;flex-direction:column}.panelhead{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}.panelhead h2{font-size:15px;margin:0}.pill{border:1px solid #355174;border-radius:99px;padding:4px 9px;color:#b8d7ff;font-size:11px}
+.messages{flex:1;display:flex;flex-direction:column;gap:11px;max-height:380px;overflow:auto;padding:2px 3px 14px}.msg{max-width:88%;padding:11px 13px;border-radius:15px;font-size:14px;white-space:pre-wrap}.bot{background:#1c304c;border:1px solid #29476c;align-self:flex-start;border-bottom-left-radius:4px}.user{background:#2457a2;align-self:flex-end;border-bottom-right-radius:4px}.msg small{display:block;color:#a9c3e4;font-size:10px;margin-bottom:3px}.composer{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:13px}.composer input{min-width:0;flex:1;background:#0c1728;border:1px solid #314663;border-radius:13px;padding:13px;color:white;font-size:14px;outline:none}.btn{border:0;border-radius:13px;padding:11px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer}.btn:active{transform:scale(.97)}.microw{text-align:center;padding:15px 0 8px}.mic{width:76px;height:76px;border-radius:50%;border:0;background:linear-gradient(145deg,#4f8cff,#2860bf);color:white;font-size:29px;box-shadow:0 0 0 9px #4f8cff20,0 10px 30px #0005;cursor:pointer}.mic.listening{background:linear-gradient(145deg,#f45c68,#b82c48);animation:pulse 1.2s infinite}.microw p{color:var(--muted);font-size:12px;margin:12px 0 0}@keyframes pulse{50%{box-shadow:0 0 0 17px #f45c6820,0 10px 30px #0005}}
+.side{display:flex;flex-direction:column;gap:14px}.setting{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0;color:var(--muted);font-size:13px}.setting select{background:#0c1728;color:white;border:1px solid #314663;border-radius:9px;padding:8px;max-width:150px}.topicgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.topic{background:#14243a;border:1px solid #2a4262;border-radius:13px;padding:12px;text-align:left;color:white;cursor:pointer}.topic strong{display:block;font-size:13px}.topic span{font-size:11px;color:var(--muted)}.topic:hover{border-color:var(--cyan)}.topic .ico{font-size:20px;display:block;margin-bottom:5px}
+.notice{font-size:11px;color:#9fb3cd;line-height:1.5;background:#0c1728;border:1px solid #263b57;padding:11px;border-radius:12px}.quick{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.quick button{font-size:11px;background:#1a2d47;border:1px solid #314d70;color:#cde0fa;border-radius:99px;padding:7px 10px;cursor:pointer}
+footer{text-align:center;color:#758ba8;font-size:11px;padding:20px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.chat{min-height:420px}.messages{max-height:330px}header{padding:12px 16px}.status{font-size:0}.status:before{width:9px;height:9px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">✦</div><div><b>O2 Sensor Saathi</b><small>Voice-first manufacturing trainer</small></div></div><div class="status">Assistant ready</div></header>
+<main>
+<section class="hero"><div class="eyebrow">YOUR SHOP-FLOOR LEARNING PARTNER</div><h1>Ask. Learn. Improve.</h1><p>Talk naturally about safety, quality, machines and Lean manufacturing.</p></section>
+<div class="grid">
+<section class="panel chat">
+ <div class="panelhead"><h2>Conversation</h2><span class="pill" id="mode">VOICE + CHAT</span></div>
+ <div class="messages" id="messages" aria-live="polite">
+  <div class="msg bot"><small>O2 SENSOR SAATHI</small>Namaste! I’m O2 Sensor Saathi. Ask me about 5S, Kaizen, Poka-Yoke, safety, quality checks or machine basics. You can type or tap the microphone.</div>
+ </div>
+ <div class="microw"><button class="mic" id="mic" aria-label="Start voice input">🎙</button><p id="miclabel">Tap the microphone, ask your O₂ sensor question, then pause to send.</p></div>
+ <div class="composer"><input id="question" placeholder="Or type your O₂ sensor question…" autocomplete="off"><button class="btn" id="send">Send</button></div>
+ <div class="quick"><button data-q="Explain 5S with a shop-floor example">Explain 5S</button><button data-q="What is Poka-Yoke?">Poka-Yoke</button><button data-q="Give me a safety quiz">Safety quiz</button><button data-q="Explain Kaizen">Kaizen</button></div>
+</section>
+<aside class="side">
+ <section class="panel"><div class="panelhead"><h2>Training modules</h2><span class="pill">LEARN</span></div><div class="topicgrid">
+ <button class="topic" data-q="Teach me industrial safety basics"><span class="ico">🦺</span><strong>Safety</strong><span>PPE, hazards, LOTO</span></button>
+ <button class="topic" data-q="Teach me quality basics and defect prevention"><span class="ico">🎯</span><strong>Quality</strong><span>QC, defect prevention</span></button>
+ <button class="topic" data-q="Teach me Lean manufacturing"><span class="ico">⚙️</span><strong>Lean</strong><span>5S, Kaizen, VSM</span></button>
+ <button class="topic" data-q="Explain machine operation and daily checks"><span class="ico">🏭</span><strong>Machines</strong><span>Operation, checks</span></button>
+ <button class="topic" data-q="Explain standard work and SOP"><span class="ico">📋</span><strong>SOP & Work</strong><span>Standard work</span></button>
+ <button class="topic" data-q="Start a manufacturing knowledge quiz"><span class="ico">🧠</span><strong>Quiz time</strong><span>Test your knowledge</span></button>
+ </div></section>
+ <section class="panel"><div class="panelhead"><h2>Voice settings</h2><span class="pill">AUDIO</span></div>
+ <label class="setting">Language<select id="lang"><option value="en-IN">English (India)</option><option value="hi-IN">हिन्दी</option><option value="en-US">English (US)</option></select></label>
+ <label class="setting">Spoken replies<select id="speak"><option value="on">On</option><option value="off">Off</option></select></label>
+ <label class="setting">Voice<select id="voice"><option value="">System default</option></select></label>
+ <div class="notice">To ask by voice, open this app from a secure HTTPS website in the latest Chrome, allow microphone access, tap the large microphone, speak your question, then pause. The recognized question is sent automatically. Local file opening may block voice recognition. Voice recognition depends on browser/device support and may require internet permission. Spoken replies use available device voices. This starter app uses built-in training knowledge; it is not yet connected to a live AI model or your factory SOP database.</div>
+ </section>
+</aside>
+</div>
+</main><footer>O2 Sensor Saathi · Training support only · Always follow approved plant SOPs and supervisor instructions.</footer>
+<script>
+const $=id=>document.getElementById(id), messages=$('messages');
+function add(text,who='bot'){const d=document.createElement('div');d.className='msg '+who;const s=document.createElement('small');s.textContent=who==='bot'?'O2 SENSOR SAATHI':'YOU';d.append(s,document.createTextNode(text));messages.append(d);messages.scrollTop=messages.scrollHeight;return d}
+const kb=[
+{keys:['5s'],answer:'5S is a workplace organisation method: Sort (remove what is not needed), Set in order (a place for everything), Shine (clean and inspect), Standardize (make the best method visible), and Sustain (maintain the habit). Shop-floor example: shadow boards for tools, labelled locations and a daily cleaning checklist.'},
+{keys:['kaizen'],answer:'Kaizen means continuous improvement through small, ongoing changes. Start at Gemba: observe the work, identify a loss, involve the operator, test a low-risk countermeasure, check the result and standardize what works. Record the before/after condition.'},
+{keys:['poka-yoke','poka yoke','mistake proof'],answer:'Poka-Yoke means mistake-proofing. It prevents an error or makes it immediately detectable. Example: a fixture with an asymmetric locator that allows a component to fit only in the correct orientation. Validate the concept against the actual part and process.'},
+{keys:['vsm','value stream'],answer:'Value Stream Mapping (VSM) shows material and information flow from supplier to customer. Map each process, cycle time, changeover, uptime, inventory and information flow. Identify waiting, excess inventory and other waste, then design a future state.'},
+{keys:['kanban'],answer:'Kanban is a visual pull signal used to replenish material based on actual consumption. A card or container signal tells the upstream process what to make or move, how much and where. Set quantities from demand and replenishment lead time.'},
+{keys:['smed'],answer:'SMED is a method to reduce changeover time. Separate internal tasks (machine stopped) from external tasks (done while running), convert internal tasks to external where safe, then simplify and standardize the remaining steps.'},
+{keys:['safety','ppe','hazard','lockout','loto'],answer:'Start with the approved plant risk assessment and SOP. Identify hazards, use the specified PPE, keep guards and interlocks in place, and never bypass a safety device. For maintenance, follow the site Lockout/Tagout procedure and verify zero energy before work. Report unsafe conditions immediately.'},
+{keys:['quality','defect','inspection','qc'],answer:'Quality basics: understand the customer requirement and control plan, use the correct standard and calibrated measuring equipment, check at the defined frequency, identify and contain nonconforming parts, trace the lot, and escalate abnormalities. Do not pass or rework parts outside the approved procedure.'},
+{keys:['standard work','sop'],answer:'Standard work documents the safest known method, sequence, key points and standard time for a task. Follow the current approved SOP, confirm revision and training status, and stop to ask a supervisor if the actual condition differs from the standard.'},
+{keys:['machine','daily check','operation'],answer:'Before operating equipment, confirm authorization and training, check guards and emergency stops, inspect for leaks or abnormal noise, verify tooling and settings against the approved setup sheet, and complete the prescribed checklist. Never operate a machine with a known safety defect.'},
+{keys:['quiz'],answer:'Quick quiz: Which 5S step removes unnecessary items from the workplace? A) Shine  B) Sort  C) Sustain. Reply A, B or C.'}
+];
+function respond(q){const t=q.toLowerCase();let found=kb.find(x=>x.keys.some(k=>t.includes(k)));let a=found?.answer;
+if(!a && /^(a|b|c)\b/i.test(t)){a=/^b/i.test(t)?'Correct! Sort removes unnecessary items.':'Not quite. The correct answer is B) Sort. It removes unnecessary items before organising the workplace.'}
+if(!a && /(hello|hi|namaste)/i.test(t))a='Namaste! What would you like to learn today: safety, quality, Lean, machines or SOP?';
+if(!a && /(thank)/i.test(t))a='You’re welcome. Keep learning and follow your approved workplace standards.';
+if(!a)a='I can help with manufacturing training topics such as safety, 5S, Kaizen, Poka-Yoke, VSM, Kanban, SMED, quality checks, standard work and machine basics. Try asking: “Explain Poka-Yoke with an example.”';
+add(a);speak(a)}
+function speak(t){if($('speak').value==='off'||!('speechSynthesis'in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=$('lang').value;let v=$('voice').value;if(v){let selected=speechSynthesis.getVoices().find(x=>x.name===v);if(selected)u.voice=selected}speechSynthesis.speak(u)}
+function ask(q){q=q.trim();if(!q)return;add(q,'user');$('question').value='';respond(q)}
+$('send').onclick=()=>ask($('question').value);$('question').addEventListener('keydown',e=>{if(e.key==='Enter')ask($('question').value)});
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.q)));
+function loadVoices(){let vs=speechSynthesis.getVoices();$('voice').innerHTML='<option value="">System default</option>'+vs.map(v=>`<option value="${v.name.replaceAll('&','&amp;').replaceAll('"','&quot;')}">${v.name} (${v.lang})</option>`).join('')}
+if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,listening=false;
+function micHelp(msg){$('miclabel').textContent=msg}
+if(SR){
+ rec=new SR();rec.continuous=false;rec.interimResults=true;
+ rec.onstart=()=>{listening=true;$('mic').classList.add('listening');$('mic').textContent='■';micHelp('Listening… speak now. Pause when finished.')};
+ rec.onresult=e=>{let finalText='';let interim='';for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)finalText+=e.results[i][0].transcript;else interim+=e.results[i][0].transcript;}if(interim)micHelp('Hearing: '+interim);if(finalText.trim()){$('question').value=finalText.trim();ask(finalText.trim());}};
+ rec.onerror=e=>{let msg={ 'not-allowed':'Microphone permission blocked. In Chrome, tap the site icon → Permissions → Microphone → Allow, then reload.','service-not-allowed':'Voice recognition service is blocked. Try opening the app from an HTTPS website.','audio-capture':'No microphone detected. Check your phone microphone and app permissions.','no-speech':'I did not hear speech. Tap the microphone and try again.','network':'Speech recognition needs an internet connection. Check your connection and retry.','aborted':'Voice input was stopped.'}[e.error]||('Microphone error: '+e.error+'. Check Chrome microphone permission.');micHelp(msg);stop(false)};
+ rec.onend=()=>stop(true);
+}
+function stop(resetText=true){listening=false;$('mic').classList.remove('listening');$('mic').textContent='🎙';if(resetText&&$('miclabel').textContent.startsWith('Listening'))micHelp('Tap the microphone to ask by voice.')}
+$('mic').onclick=()=>{
+ if(!window.isSecureContext){micHelp('This app is opened as a local file. Voice input needs a secure HTTPS website. Host this HTML on HTTPS (for example GitHub Pages), then open that link in Chrome.');return;}
+ if(!SR){micHelp('Speech recognition is not supported in this browser. Use the latest Google Chrome on Android.');return;}
+ if(listening){rec.stop();stop();return;}
+ rec.lang=$('lang').value;
+ try{rec.start();}catch(e){micHelp('Could not start microphone: '+e.message+'. Close other voice input and try again.')}
+};
+</script>
+</body></html>
